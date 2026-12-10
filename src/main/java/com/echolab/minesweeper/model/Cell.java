@@ -3,7 +3,7 @@ package com.echolab.minesweeper.model;
 // 网格单元：记录自身是否有雷、相邻雷数以及显示状态。
 public final class Cell {
 
-    private final boolean mine;
+    private boolean mine;
     private CellState state = CellState.COVERED;
     private int adjacentMineCount;
 
@@ -13,6 +13,11 @@ public final class Cell {
 
     public boolean isMine() {
         return mine;
+    }
+
+    // 布雷阶段标记地雷。
+    public void markAsMine() {
+        this.mine = true;
     }
 
     public CellState getState() {
@@ -45,6 +50,7 @@ public final class Cell {
 
 //  重置为初始状态（重新开局时使用）。
     public void reset() {
+        this.mine = false;
         this.state = CellState.COVERED;
         this.adjacentMineCount = 0;
     }

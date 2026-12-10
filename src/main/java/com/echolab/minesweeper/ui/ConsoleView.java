@@ -49,6 +49,18 @@ public class ConsoleView {
         console.println();
     }
 
+    // 对局结束后的结算画面：只渲染一次，且不混入其他文字。
+    public void printFinalBoard(GameService game) {
+        Difficulty difficulty = game.getDifficulty();
+        console.println();
+        console.println(String.format("[游戏结束] 难度：%s  %d×%d  雷数：%d",
+                difficulty.getName(), difficulty.getRows(), difficulty.getCols(),
+                difficulty.getMineCount()));
+        Board board = game.getBoard();
+        console.print(renderer.render(board, game.getStatus()));
+        console.println();
+    }
+
     public void printResult(ActionResult result) {
         switch (result) {
             case OK -> console.println("✔ 操作成功。");

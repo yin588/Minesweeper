@@ -60,10 +60,14 @@ public class GameRunner {
                         ? game.open(position)
                         : game.toggleFlag(position);
                 if (result == ActionResult.MINE_HIT) {
+                    // 踩雷时只渲染结算画面，避免先输出中间局面造成排版混乱。
                     view.markHitMine(position);
+                    view.printResult(result);
+                    view.printFinalBoard(game);
+                } else {
+                    view.printResult(result);
+                    view.printBoard(game);
                 }
-                view.printResult(result);
-                view.printBoard(game);
             }
         }
         return true;

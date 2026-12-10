@@ -9,6 +9,8 @@ public record Command(CommandType type, Coordinate coordinate, String errorMessa
 
     private static final List<String> HELP_KEYWORDS = List.of("h", "help", "帮助", "?");
     private static final List<String> QUIT_KEYWORDS = List.of("q", "quit", "exit", "退出");
+    private static final List<String> NEW_GAME_KEYWORDS = List.of("new", "restart", "新游戏", "重选");
+    private static final List<String> REPLAY_KEYWORDS = List.of("r", "replay", "重玩");
 
     // 将一行输入解析为指令；参数不合法时返回 INVALID，由调用方给出提示。
     public static Command parse(String line) {
@@ -22,6 +24,12 @@ public record Command(CommandType type, Coordinate coordinate, String errorMessa
         }
         if (QUIT_KEYWORDS.contains(head)) {
             return new Command(CommandType.QUIT, null, null);
+        }
+        if (NEW_GAME_KEYWORDS.contains(head)) {
+            return new Command(CommandType.NEW_GAME, null, null);
+        }
+        if (REPLAY_KEYWORDS.contains(head)) {
+            return new Command(CommandType.REPLAY, null, null);
         }
         boolean isOpen = InputParser.isOpenKeyword(head);
         boolean isFlag = InputParser.isFlagKeyword(head);

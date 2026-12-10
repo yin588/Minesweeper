@@ -1,0 +1,28 @@
+### IntelliJ IDEA ###
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+bin/
+
+### VS Code / Eclipse ###
+.vscode/
+.settings/
+.classpath
+.project
+
+### Compiled / package files ###
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+
+### Logs ###
+*.log
+
+### OS ###
+.DS_Store
+Thumbs.db
+desktop.ini
